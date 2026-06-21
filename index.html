@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE RABBIT STUDIO SP Z O O | Premium Personal Care & Retail</title>
+    <meta name="description" content="Exclusive personal care services, health & beauty retail, and boutique spaces in Warszawa, Poland.">
+    <style>
+        /* DESIGN SYSTEM: PREMIUM BEAUTY & WELLNESS */
+        :root {
+            --bg-base: #FAFAFA;         /* Soft Off-White */
+            --bg-surface: #FFFFFF;      /* Pure White */
+            --primary-dark: #27272A;    /* Elegant Charcoal */
+            --accent-blush: #F472B6;    /* Soft Rose/Blush */
+            --accent-gold: #D4AF37;     /* Soft Gold */
+            --text-main: #3F3F46;       /* Slate/Gray */
+            --text-muted: #A1A1AA;      /* Light Gray */
+            --border-light: #E4E4E7;    /* Very Light Gray */
+            
+            --font-display: 'Playfair Display', 'Georgia', serif;
+            --font-body: 'Lato', 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: var(--bg-base);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20vh; left: -10vw;
+            width: 50vw; height: 50vh;
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.05) 0%, transparent 60%);
+            border-radius: 50%;
+            z-index: -2;
+            pointer-events: none;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -20vh; right: -10vw;
+            width: 50vw; height: 50vh;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+            border-radius: 50%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Elegant Abstract Icon */
+        .logo-icon {
+            width: 24px; height: 24px;
+            border: 2px solid var(--accent-gold);
+            border-radius: 50% 0 50% 50%;
+            transform: rotate(45deg);
+            position: relative;
+        }
+
+        .nav-links { display: flex; gap: 30px; font-weight: 400; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;}
+        .nav-links a { text-decoration: none; color: var(--text-main); transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent-blush); }
+
+        .btn-nav {
+            background: transparent;
+            color: var(--primary-dark) !important;
+            padding: 10px 24px;
+            border: 1px solid var(--primary-dark);
+            transition: all 0.3s;
+        }
+        .btn-nav:hover { background: var(--primary-dark); color: var(--bg-surface) !important; }
+
+        /* --- HERO SECTION --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 5% 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-family: var(--font-body);
+            color: var(--accent-blush);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--primary-dark);
+            color: var(--bg-surface);
+            padding: 16px 36px;
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-blush);
+        }
+
+        /* Abstract Beauty/Wellness Graphic */
+        .hero-graphic {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .aesthetic-shape {
+            position: absolute;
+            background: var(--bg-surface);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-light);
+        }
+
+        .shape-1 {
+            width: 300px; height: 400px;
+            border-radius: 150px 150px 0 0;
+            z-index: 1;
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+            padding-bottom: 30px;
+        }
+
+        .shape-2 {
+            width: 200px; height: 250px;
+            border-radius: 50%;
+            background: var(--bg-base);
+            z-index: 2;
+            transform: translate(100px, 50px);
+            border: 1px solid var(--accent-gold);
+        }
+
+        .graphic-line {
+            width: 1px; height: 100px; background: var(--accent-gold); margin-bottom: 10px;
+        }
+
+        /* --- SERVICES (D&B ALIGNED) --- */
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            padding: 50px 40px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.03);
+            border-color: var(--accent-blush);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- APP PROMO (CRUCIAL FOR GOOGLE PLAY CONSOLE) --- */
+        .app-promo {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            padding: 80px 5%;
+            margin: 60px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .app-text h2 {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .app-text p {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .app-list { list-style: none; margin: 30px 0; }
+        .app-list li {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-muted);
+        }
+        .app-list li::before {
+            content: '';
+            width: 6px; height: 6px;
+            background: var(--accent-blush);
+            border-radius: 50%;
+            display: block;
+        }
+
+        /* Mobile Device Mockup for Booking App */
+        .mockup-phone {
+            width: 100%;
+            max-width: 320px;
+            height: 600px;
+            margin: 0 auto;
+            background: #F4F4F5;
+            border: 8px solid var(--primary-dark);
+            border-radius: 35px;
+            padding: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 80px; height: 20px;
+            background: var(--primary-dark);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .ui-screen {
+            flex: 1;
+            background: var(--bg-surface);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 15px 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        .ui-header {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .ui-card {
+            background: var(--bg-base);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-light);
+        }
+
+        .ui-card-title { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        .ui-card-val { font-size: 1.1rem; color: var(--primary-dark); font-family: var(--font-display); font-weight: 700; }
+
+        .ui-btn {
+            margin-top: auto;
+            background: var(--primary-dark);
+            color: var(--bg-surface);
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- VERIFICATION REGISTRY (EXACT D&B MATCH) --- */
+        .registry-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+        }
+
+        .data-panel {
+            background: var(--bg-base);
+            border: 1px solid var(--border-light);
+            padding: 40px;
+        }
+
+        .data-row {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .data-row:last-child { border: none; margin: 0; padding: 0; }
+
+        .data-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .data-value {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            font-family: var(--font-display);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-surface);
+            font-family: var(--font-body);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-blush);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--primary-dark);
+            color: var(--bg-surface);
+            padding: 80px 5% 40px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-display);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a {
+            color: #A1A1AA;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--bg-surface); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #71717A;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 992px) {
+            .hero-grid, .app-promo, .registry-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero-graphic { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            WHITE RABBIT STUDIO
+        </div>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#app">Booking App</a>
+            <a href="#registry">Corporate Data</a>
+            <a href="#contact" class="btn-nav">Book Appointment</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="hero-grid">
+            <div>
+                <div class="hero-tag">Personal Care & Retail</div>
+                <h1>A Sanctuary for <br>Beauty and Wellness.</h1>
+                <p>WHITE RABBIT STUDIO SP Z O O curates premium personal care experiences, offering exclusive health retail products and boutique spaces in Warszawa, Poland.</p>
+                <a href="#app" class="btn-primary">Get the App</a>
+            </div>
+            
+            <!-- Abstract Beauty Graphic -->
+            <div class="hero-graphic">
+                <div class="aesthetic-shape shape-1">
+                    <div class="graphic-line"></div>
+                    <div style="font-family: var(--font-display); font-size: 1.5rem; color: var(--primary-dark);">Elegance</div>
+                </div>
+                <div class="aesthetic-shape shape-2"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CORPORATE SERVICES (D&B ALIGNED) -->
+    <section id="services" class="section">
+        <div class="section-header">
+            <h2>Our Expertise</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-icon">✧</div>
+                <h3>Personal Care Services</h3>
+                <p>Delivering exceptional personal care and wellness services. Our skilled professionals provide tailored treatments in a refined, tranquil environment.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">🛍️</div>
+                <h3>Health & Beauty Retail</h3>
+                <p>Operating as premier Health and Personal Care Retailers, offering a curated selection of professional-grade cosmetics, skincare, and wellness products.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">🏛️</div>
+                <h3>Boutique Real Estate</h3>
+                <p>Acting as Lessors of Real Estate, we manage and lease premium studio spaces to independent beauty professionals and wellness practitioners.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- B2C APP PROMO (CRUCIAL FOR GOOGLE PLAY CONSOLE) -->
+    <section id="app" class="section" style="padding-top: 0;">
+        <div class="app-promo">
+            <div class="app-text">
+                <div class="hero-tag">Google Play Developer</div>
+                <h2>White Rabbit Booking</h2>
+                <p style="font-weight: 600; color: var(--primary-dark);">
+                    To elevate our client experience, <strong>WHITE RABBIT STUDIO SP Z O O has launched an official mobile application.</strong>
+                </p>
+                <p>
+                    Our app seamlessly integrates our personal care services with our retail offerings. Clients can schedule salon appointments, purchase professional health and beauty products from our store, and manage their loyalty rewards directly from their Android devices.
+                </p>
+                
+                <ul class="app-list">
+                    <li>24/7 Appointment Booking: Schedule personal care services instantly.</li>
+                    <li>Digital Retail Store: Shop our curated health and personal care products.</li>
+                    <li>Practitioner Directory: Connect with experts leasing our real estate spaces.</li>
+                    <li>Loyalty Program: Track your wellness journey and earn exclusive rewards.</li>
+                </ul>
+            </div>
+            
+            <!-- CSS Phone Mockup -->
+            <div class="mockup-phone">
+                <div class="phone-notch"></div>
+                <div class="ui-screen">
+                    <div class="ui-header">WHITE RABBIT</div>
+                    
+                    <div class="ui-card">
+                        <div class="ui-card-title">UPCOMING APPOINTMENT</div>
+                        <div class="ui-card-val">Signature Spa Treatment</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Tomorrow, 14:00 • Studio B</div>
+                    </div>
+
+                    <div class="ui-card" style="border-color: var(--accent-blush);">
+                        <div class="ui-card-title">RETAIL SHOP</div>
+                        <div class="ui-card-val">Hydration Serum Collection</div>
+                        <div style="font-size: 0.8rem; color: var(--accent-blush); margin-top: 5px;">In Stock • Pick up in-store</div>
+                    </div>
+
+                    <div class="ui-btn">Book New Service</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VERIFICATION REGISTRY (D&B MATCH WITH CITATIONS) -->
+    <section id="registry" class="section">
+        <div class="section-header">
+            <h2>Corporate Database Registry</h2>
+        </div>
+        <div class="registry-grid">
+            
+            <!-- D&B Verified Data -->
+            <div class="data-panel">
+                <div class="data-row">
+                    <span class="data-label">Legal Entity Name</span>
+                    <span class="data-value">WHITE RABBIT STUDIO SP Z O O</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Key Principal</span>
+                    <span class="data-value">Mialeshka Aliaksandr</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Industry Classification Profile</span>
+                    <span class="data-value" style="font-family: var(--font-body); font-size: 0.95rem; line-height: 1.6;">
+                        • Personal Care Services<br>
+                        • Other Personal Services<br>
+                        • Health and Personal Care Retailers<br>
+                        • Lessors of Real Estate<br>
+                        • Offices of Real Estate Agents and Brokers
+                    </span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Registered Headquarters</span>
+                    <span class="data-value" style="font-family: var(--font-body); font-size: 0.95rem;">
+                        Ul. Kłopot 4a u1 Warszawa<br>
+                        mazowieckie, 01-066<br>
+                        Poland
+                    </span>
+                </div>
+                <div class="data-row" style="border: none;">
+                    <span class="data-label">Official Digital Endpoint</span>
+                    <span class="data-value" style="color: var(--accent-blush); font-family: var(--font-body);">info@whiterabbitstudio.cloud</span>
+                </div>
+            </div>
+
+            <!-- Inquiries Form -->
+            <div id="contact">
+                <h3 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 20px; color: var(--primary-dark);">Client Services</h3>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Contact our management team to inquire about studio leasing, retail product availability, or request support for the White Rabbit mobile application.</p>
+                
+                <form onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Client Name / Professional ID" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <textarea placeholder="Describe your inquiry..." rows="5" required></textarea>
+                    <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Submit Inquiry</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: var(--bg-surface); margin-bottom: 20px;">
+                    <div class="logo-icon" style="border-color: var(--bg-surface);"></div>
+                    WHITE RABBIT STUDIO
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Elevating personal care, premium retail, and professional wellness spaces in Poland.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>App Developer Policies</h4>
+                <ul>
+                    <li><a href="#">Google Play Publisher Status</a></li>
+                    <li><a href="#">Report App Sync Issue</a></li>
+                    <li><a href="#" style="color: var(--bg-surface); font-weight: bold;">Request Account & Data Deletion</a></li>
+                    <li><a href="#">Notification Permissions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">Service Booking Policy</a></li>
+                    <li><a href="#">Real Estate Leasing Terms</a></li>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Retail Return Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 WHITE RABBIT STUDIO SP Z O O. Registered in Poland. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
